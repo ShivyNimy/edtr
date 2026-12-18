@@ -1,0 +1,362 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root,
+[data-theme="light"] {
+  --bg-app: #ede8dd;
+  --mat-dot: rgba(25, 22, 18, 0.11);
+  --bg-surface: #fbf9f4;
+  --bg-surface-soft: #f2ede2;
+  --bg-surface-hover: #e7e0d2;
+  --bg-stage: transparent;
+  --bg-timeline: #f7f3ea;
+  --bg-track: #f1ece0;
+  --bg-track-alt: #f6f2e8;
+  --border-subtle: rgba(28, 24, 19, 0.11);
+  --border-strong: rgba(28, 24, 19, 0.22);
+  --text-primary: #1a1714;
+  --text-secondary: #564f45;
+  --text-muted: #847b6d;
+
+  /* Signature Signal Persimmon — tactile analog film tally */
+  --accent: #e8502a;
+  --accent-hover: #d4421d;
+  --accent-lip: #9e2d11;
+  --accent-soft: #fceae4;
+  --accent-text: #b43414;
+
+  /* Secondary tally / playhead */
+  --coral: #e8502a;
+  --coral-soft: #fceae4;
+
+  /* Risograph pigment-coded media families */
+  --pigment-video: #2859c9;
+  --pigment-text: #9b3d7a;
+  --pigment-sticker: #c57c12;
+  --pigment-audio: #1b7b60;
+  --pigment-look: #d4582a;
+
+  --clip-video-bg: #d9e5fa;
+  --clip-video-border: #3a6cd9;
+  --clip-video-text: #162f6b;
+  --clip-text-bg: #f3dceb;
+  --clip-text-border: #a64684;
+  --clip-text-text: #591b43;
+  --clip-sticker-bg: #fbeac4;
+  --clip-sticker-border: #cf8517;
+  --clip-sticker-text: #663d06;
+  --clip-audio-bg: #d2eee4;
+  --clip-audio-border: #228a6c;
+  --clip-audio-text: #0d4534;
+
+  --ink-lip: rgba(26, 23, 20, 0.18);
+  --shadow-soft: 0 2px 6px rgba(28, 22, 14, 0.06), 0 8px 24px rgba(28, 22, 14, 0.05);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 4px 16px rgba(28, 22, 14, 0.07), 0 1px 3px rgba(28, 22, 14, 0.06);
+  --shadow-pop: 0 14px 38px rgba(28, 22, 14, 0.16), 0 3px 10px rgba(28, 22, 14, 0.08);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg-app: #141210;
+  --mat-dot: rgba(245, 238, 224, 0.085);
+  --bg-surface: #1e1b18;
+  --bg-surface-soft: #26221e;
+  --bg-surface-hover: #302b25;
+  --bg-stage: transparent;
+  --bg-timeline: #1b1815;
+  --bg-track: #221e1a;
+  --bg-track-alt: #1f1c18;
+  --border-subtle: rgba(245, 238, 224, 0.1);
+  --border-strong: rgba(245, 238, 224, 0.2);
+  --text-primary: #f5f0e6;
+  --text-secondary: #beb5a6;
+  --text-muted: #887f71;
+
+  --accent: #f2643d;
+  --accent-hover: #ff7752;
+  --accent-lip: #9e2d11;
+  --accent-soft: rgba(242, 100, 61, 0.17);
+  --accent-text: #ff9a7c;
+
+  --coral: #f2643d;
+  --coral-soft: rgba(242, 100, 61, 0.17);
+
+  --pigment-video: #6c98ff;
+  --pigment-text: #e07ab9;
+  --pigment-sticker: #f4b24c;
+  --pigment-audio: #4bc49f;
+  --pigment-look: #f5825b;
+
+  --clip-video-bg: #1c2f52;
+  --clip-video-border: #5585f0;
+  --clip-video-text: #dce8ff;
+  --clip-text-bg: #452038;
+  --clip-text-border: #d168a8;
+  --clip-text-text: #fce6f4;
+  --clip-sticker-bg: #473212;
+  --clip-sticker-border: #e5a33b;
+  --clip-sticker-text: #fef0d2;
+  --clip-audio-bg: #133b2e;
+  --clip-audio-border: #3eb591;
+  --clip-audio-text: #d6f7ec;
+
+  --ink-lip: rgba(0, 0, 0, 0.65);
+  --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.42);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 26px rgba(0, 0, 0, 0.48), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-pop: 0 18px 46px rgba(0, 0, 0, 0.68), 0 4px 12px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tactile architectural cutting-mat dot-grid surface */
+.cutting-mat {
+  background-color: var(--bg-app);
+  background-image: radial-gradient(var(--mat-dot) 1.15px, transparent 1.15px);
+  background-size: 20px 20px;
+}
+
+/* Floating warm-paper studio card */
+.studio-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+/* Signature pressable hardware-style primary button */
+.btn-tactile {
+  background-color: var(--accent);
+  color: #fffdf9;
+  box-shadow: 0 3px 0 var(--accent-lip), 0 6px 14px rgba(232, 80, 42, 0.24);
+  transition: transform 0.09s ease, box-shadow 0.09s ease, background-color 0.12s ease;
+}
+
+.btn-tactile:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--accent-lip);
+}
+
+.btn-tactile:disabled {
+  opacity: 0.42;
+  box-shadow: none;
+}
+
+/* Subtle secondary pressable ink button */
+.btn-keycap {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 2px 0 var(--ink-lip);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.btn-keycap:hover:not(:disabled) {
+  background-color: var(--bg-surface-hover);
+}
+
+.btn-keycap:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: 0 0 0 var(--ink-lip);
+}
+
+.btn-keycap:disabled {
+  opacity: 0.4;
+  box-shadow: none;
+}
+
+/* Classic director's slate diagonal accent stripe */
+.clapper-stripe {
+  background: repeating-linear-gradient(
+    -55deg,
+    #e8502a 0px,
+    #e8502a 11px,
+    #1c1916 11px,
+    #1c1916 20px,
+    #f5efe2 20px,
+    #f5efe2 29px,
+    #1c1916 29px,
+    #1c1916 38px
+  );
+}
+
+/* Subtle analog film-perforation strip */
+.sprocket-strip {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 6px,
+    var(--border-subtle) 6px,
+    var(--border-subtle) 14px,
+    transparent 14px,
+    transparent 20px
+  );
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Warm subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* Hide scrollbars cleanly inside horizontal floating docks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Tactile analog mixing-desk fader range input */
+input[type="range"].edtr-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-surface-hover);
+  border: 1px solid var(--border-subtle);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].edtr-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--bg-surface);
+  border: 2px solid var(--accent);
+  box-shadow: 0 2px 5px rgba(20, 16, 10, 0.25);
+  transition: transform 0.1s ease, background-color 0.12s ease;
+}
+
+input[type="range"].edtr-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: var(--accent-soft);
+}
+
+input[type="range"].edtr-range::-moz-range-thumb {
+  width: 14px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--bg-surface);
+  border: 2px solid var(--accent);
+  box-shadow: 0 2px 5px rgba(20, 16, 10, 0.25);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes sheetLeftIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes sheetRightIn {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-sheet-left {
+  animation: sheetLeftIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-sheet-right {
+  animation: sheetRightIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast {
+  animation: toastIn 0.18s ease-out forwards;
+}
+
+@keyframes recPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.84);
+  }
+}
+
+.animate-rec {
+  animation: recPulse 1s ease-in-out infinite;
+}
